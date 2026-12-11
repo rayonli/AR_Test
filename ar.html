@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Foto en AR</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <style>
+    body { background: #f3e7d3; }
+    model-viewer { position: fixed; inset: 0; width: 100%; height: 100%; --poster-color: transparent; }
+    .bar { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 480px; margin: 0 auto; }
+    .top { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .top a { background: rgba(255,255,255,.9); padding: 8px 12px; border-radius: 10px; text-decoration: none; color: #1d2433; font-weight: 600; }
+    .hint { background: rgba(255,255,255,.9); padding: 10px 12px; border-radius: 12px; font-size: 14px; margin-bottom: 4px; }
+    #noAr { display: none; }
+  </style>
+</head>
+<body>
+  <model-viewer id="mv" camera-controls touch-action="pan-y" autoplay shadow-intensity="1"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+    <button slot="ar-button" style="display:none"></button>
+  </model-viewer>
+
+  <div class="top">
+    <a href="index.html">← Estantería</a>
+    <strong id="name"></strong>
+  </div>
+
+  <div class="bar">
+    <div class="hint" id="hint">Pulsa el botón, apunta al suelo y coloca la figura. Pellizca para cambiar su tamaño y haz la foto con el botón de captura de tu móvil.</div>
+    <div class="hint" id="noAr">Tu navegador no admite AR. Prueba el modo selfie o abre la web en un móvil Android con Chrome o en un iPhone con Safari.</div>
+    <button class="btn primary" id="go">📷 Ver en mi habitación</button>
+    <a class="btn secondary" id="selfie">🤳 Modo selfie</a>
+  </div>
+
+  <script type="module">
+    import { getFigure } from './js/figures.js';
+    const fig = getFigure(new URLSearchParams(location.search).get('f'));
+    const mv = document.getElementById('mv');
+    document.getElementById('name').textContent = fig.name;
+    document.getElementById('selfie').href = `selfie.html?f=${encodeURIComponent(fig.id)}`;
+    mv.src = fig.glb;
+    if (fig.usdz) mv.setAttribute('ios-src', fig.usdz);
+    if (fig.idle) mv.animationName = fig.idle;
+
+    // escala a la altura deseada en metros (luego se ajusta con los dedos)
+    mv.addEventListener('load', () => {
+      const h = mv.getDimensions().y || 1;
+      const s = (fig.arHeight || 1) / h;
+      mv.scale = `${s} ${s} ${s}`;
+      if (!mv.canActivateAR) {
+        document.getElementById('noAr').style.display = 'block';
+        document.getElementById('hint').style.display = 'none';
+        document.getElementById('go').style.display = 'none';
+      }
+    });
+    document.getElementById('go').onclick = () => mv.activateAR();
+  </script>
+</body>
+</html>

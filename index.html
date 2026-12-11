@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Expositor de figuras AR</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="topbar">
+    <h1>Elige tu figura</h1>
+    <p>Toca una figura de la estantería</p>
+  </div>
+  <div class="loading" id="loading">Cargando la habitación…</div>
+
+  <div class="sheet" id="sheet">
+    <button class="close" id="close" aria-label="Cerrar">✕</button>
+    <h2 id="figName"></h2>
+    <small id="figCredit"></small>
+    <a class="btn primary" id="arBtn">📷 Hazte una foto en AR</a>
+    <a class="btn secondary" id="selfieBtn">🤳 Modo selfie</a>
+  </div>
+
+  <script type="module" src="js/expositor.js"></script>
+</body>
+</html>

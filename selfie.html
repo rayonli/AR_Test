@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Modo selfie</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <style>
+    body { background: #000; }
+    video, #overlay { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; touch-action: none; }
+    video.mirror { transform: scaleX(-1); }
+    .top { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; }
+    .pill { background: rgba(255,255,255,.9); padding: 8px 12px; border-radius: 10px; text-decoration: none; color: #1d2433; font-weight: 600; border: 0; font-size: 15px; }
+    .shoot { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); width: 76px; height: 76px; border-radius: 50%; border: 6px solid #fff; background: #ffcc33; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+    .tip { position: fixed; bottom: 118px; left: 0; right: 0; text-align: center; color: #fff; font-size: 13px; text-shadow: 0 1px 3px #000; }
+    #preview { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 10px; }
+    #preview img { max-width: 100%; max-height: 70vh; border-radius: 12px; }
+    #preview .btn { max-width: 360px; }
+    #err { position: fixed; inset: 0; display: none; place-items: center; color: #fff; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <video id="video" playsinline autoplay muted></video>
+  <canvas id="overlay"></canvas>
+  <div class="top">
+    <a class="pill" href="index.html">← Estantería</a>
+    <button class="pill" id="flip">🔄 Cámara</button>
+  </div>
+  <div class="tip">Arrastra para mover la figura · pellizca para cambiar su tamaño</div>
+  <button class="shoot" id="shoot" aria-label="Hacer foto"></button>
+  <div id="preview">
+    <img id="photo" alt="Tu foto">
+    <button class="btn primary" id="share">Compartir / guardar</button>
+    <button class="btn secondary" id="again">Repetir</button>
+  </div>
+  <div id="err"></div>
+  <script type="module" src="js/selfie.js"></script>
+</body>
+</html>
