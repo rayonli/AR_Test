@@ -48,16 +48,11 @@ export const FIGURES = [
     id: 'buzz_move',
     name: 'Buzz',
     glb: 'models/buzz_lightyear_toy_story_5_rig.glb',
-    arHeight: 1.2,
-    credit: 'Sketchfab',
-  },
-    {
-    id: 'buzz_move',
-    name: 'Buzz',
     usdz: 'models/Buzz_Lightyear_Toy_Story_5_Rig.usdz',
     arHeight: 1.2,
     credit: 'Sketchfab',
   },
+ 
 ];
 
 export function getFigure(id) {
