@@ -46,7 +46,7 @@ export const FIGURES = [
   },
   {
     id: 'buzz_move',
-    name: 'Buzz lightyear',
+    name: 'Buzz',
     glb: 'models/Buzz_Lightyear_Toy_Story_5_Rig.usdz',
     idle: 'Yes',
     tap: 'ThumbsUp',
