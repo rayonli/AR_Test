@@ -44,6 +44,16 @@ export const FIGURES = [
     arHeight: 1.2,
     credit: 'Modelo de prueba: Tomás Laulhé / Quaternius (CC0)',
   },
+  {
+    id: 'buzz_move',
+    name: 'Buzz lightyear',
+    glb: 'models/Buzz_Lightyear_Toy_Story_5_Rig.usdz',
+    idle: 'Yes',
+    tap: 'ThumbsUp',
+    tint: 0x7bd36b,
+    arHeight: 1.2,
+    credit: 'Sketchfab',
+  },
 ];
 
 export function getFigure(id) {
